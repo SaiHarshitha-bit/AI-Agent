@@ -1,0 +1,21 @@
+print("=== ZIRO FDE ROLEFIT MATCHER AGENT ===")
+
+job_keywords = ["python", "ai agents", "generative ai", "communication", "presentation", "automation"]
+
+user_input = input("Enter your skills separated by commas: ").lower()
+user_skills = [skill.strip() for skill in user_input.split(",")]
+
+matched = [skill for skill in job_keywords if skill in user_skills]
+missing = [skill for skill in job_keywords if skill not in user_skills]
+
+match_score = int((len(matched) / len(job_keywords)) * 100)
+
+print(f"\n--- AGENT ANALYSIS ---")
+print(f"RoleFit Match Score: {match_score}%")
+print(f"Matched Keywords: {', '.join(matched) if matched else 'None'}")
+print(f"Recommended Focus Areas: {', '.join(missing) if missing else 'All core skills matched!'}")
+
+if match_score >= 50:
+    print("Verdict: Strong candidate! Highlight communication and rapid prototyping in your interview.")
+else:
+    print("Verdict: Build 1 quick demo project and practice pitching to boost your score.")
